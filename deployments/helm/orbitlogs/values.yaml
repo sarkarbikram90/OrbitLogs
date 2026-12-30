@@ -41,12 +41,13 @@ networkPolicy:
   enabled: false
 
 secrets:
-  databaseUrl: "postgres://postgres:postgrespassword@orbitlogs-timescaledb:5432/orbitlogs"
-  postgresPassword: "postgrespassword"
-  kafkaSaslPassword: "kafkasaslpassword"
-  apiKey: "secret-api-key"
-  jwtSecret: "secret-jwt-key"
-  geminiApiKey: "secret-gemini-key"
+  # Required: inject via --set secrets.<key>=... or use External Secrets Operator
+  databaseUrl: ""
+  postgresPassword: ""
+  kafkaSaslPassword: ""
+  apiKey: ""
+  jwtSecret: ""
+  geminiApiKey: ""
 
 services:
   telemetry-collector:
