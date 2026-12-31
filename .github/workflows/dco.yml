@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   dco-check:
     runs-on: ubuntu-latest
@@ -13,10 +16,13 @@ jobs:
       with:
         ref: ${{ github.event.pull_request.head.sha }}
         fetch-depth: 0
+        persist-credentials: false
 
     - name: Verify DCO Sign-off
+      env:
+        BASE_REF: ${{ github.event.pull_request.base.ref }}
       run: |
-        git log --no-merges --format="%H %s" origin/${{ github.event.pull_request.base.ref }}..HEAD | while read sha msg; do
+        git log --no-merges --format="%H %s" "origin/${BASE_REF}..HEAD" | while read -r sha msg; do
           if ! git log -1 --format="%B" "$sha" | grep -q "Signed-off-by:"; then
             echo "::error::Commit $sha ($msg) is missing 'Signed-off-by:' sign-off."
             exit 1
